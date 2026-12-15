@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>ABR pilot</title>
+<video muted autoplay width="640"></video><script src="/vendor/dash.all.min.js"></script>
+<script>
+const rule = new URLSearchParams(location.search).get('rule');
+const player = dashjs.MediaPlayer().create();
+const video = document.querySelector('video');
+const events = [], samples = [], errors = [];
+let start = null, waiting = null, stalls = 0;
+const stamp = () => performance.now() / 1000;
+for (const name of ['playing','waiting','ended','pause','error']) {
+  video.addEventListener(name, () => {
+    const t = stamp();
+    events.push({name,t,mediaTime:video.currentTime});
+    if (name === 'playing' && start === null) start = t;
+    if (name === 'waiting' && start !== null && waiting === null) waiting = t;
+    if ((name === 'playing' || name === 'ended') && waiting !== null) {
+      stalls += t - waiting;
+      waiting = null;
+    }
+  });
+}
+const rules = {};
+for (const key of ['throughputRule','bolaRule','insufficientBufferRule','switchHistoryRule','droppedFramesRule','abandonRequestsRule','l2ARule','loLPRule']) {
+  rules[key] = {active:key === rule};
+}
+player.updateSettings({streaming:{
+  abr:{rules},buffer:{bufferTimeDefault:12,bufferTimeAtTopQuality:12,
+                     bufferTimeAtTopQualityLongForm:12,fastSwitchEnabled:false}
+}});
+player.on(dashjs.MediaPlayer.events.ERROR,e=>errors.push(String(e.error?.message || e.error)));
+setInterval(()=>{
+  samples.push({t:stamp(),mediaTime:video.currentTime,buffer:player.getBufferLength('video') || 0});
+},250);
+const initialized = stamp();
+window.snapshot = () => ({initialized,events,samples,errors,stalls,ended:video.ended, settings:player.getSettings().streaming});
+player.initialize(video,'/media/video.mpd',true);
+</script>

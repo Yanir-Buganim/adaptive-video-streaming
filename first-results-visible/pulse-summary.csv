@@ -1,0 +1,13 @@
+rule,pulse_start_s,window,runs,downshift,no_downshift,median_latency_among_downshifts_s
+ThroughputRule,20,lower_request_within_drop_s,10,8,2,2.0605
+ThroughputRule,20,lower_request_before_next_drop_s,10,10,0,2.1545
+ThroughputRule,40,lower_request_within_drop_s,10,10,0,5.489000000000001
+ThroughputRule,40,lower_request_before_next_drop_s,10,10,0,5.489000000000001
+ThroughputRule,60,lower_request_within_drop_s,10,10,0,5.781
+ThroughputRule,60,lower_request_before_next_drop_s,10,10,0,5.781
+BolaRule,20,lower_request_within_drop_s,10,0,10,
+BolaRule,20,lower_request_before_next_drop_s,10,2,8,8.1805
+BolaRule,40,lower_request_within_drop_s,10,0,10,
+BolaRule,40,lower_request_before_next_drop_s,10,0,10,
+BolaRule,60,lower_request_within_drop_s,10,5,5,7.281
+BolaRule,60,lower_request_before_next_drop_s,10,8,2,7.4615

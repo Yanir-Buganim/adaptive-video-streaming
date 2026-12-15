@@ -1,0 +1,16 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/live.css">
+<main>
+  <header><div><div class="film">Big Buck Bunny</div><h1 id="rule-name"></h1></div><span id="trial"></span></header>
+  <div class="stage">
+    <div class="screen"><video muted autoplay playsinline></video></div>
+    <aside>
+      <section><h2>Bandwidth cap</h2><strong id="cap">—</strong> <small>Mbps</small><p id="phase">Waiting for first segment</p></section>
+      <section><h2>Requested video bitrate</h2><strong id="rate">—</strong> <small>Mbps</small><p>Playing now: <span id="playing-rate">—</span> Mbps</p></section>
+      <section><h2>Buffer</h2><strong id="buffer">—</strong> <small>s</small><p>Video ready to play</p></section>
+    </aside>
+  </div>
+  <div class="timeline-heading"><h2>Requested bitrate over time</h2><span id="clock"></span></div>
+  <canvas id="history" aria-label="Requested video bitrate in Mbps over elapsed seconds. Shaded intervals are bandwidth drops."></canvas>
+  <footer><span id="status">Starting playback</span></footer>
+</main>

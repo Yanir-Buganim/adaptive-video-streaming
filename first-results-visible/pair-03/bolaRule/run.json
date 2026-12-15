@@ -1,0 +1,26 @@
+{
+  "rule": "bolaRule",
+  "pulses": [
+    [
+      20,
+      28
+    ],
+    [
+      40,
+      48
+    ],
+    [
+      60,
+      68
+    ]
+  ],
+  "high_mbps": 6.0,
+  "low_mbps": 0.65,
+  "visible": true,
+  "system": "Darwin",
+  "system_version": "27.2.0",
+  "architecture": "arm64",
+  "chromium": "158.0.8127.108",
+  "dashjs": "5.0.3",
+  "stalls_s": 2.376500000000007
+}

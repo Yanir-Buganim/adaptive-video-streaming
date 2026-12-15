@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;background:#102028;color:#f4f7f6;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,42px)}
+header,footer,.timeline-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{margin-bottom:16px}h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3.3vw,40px);letter-spacing:-.04em}
+h2,.film,#trial{font-size:clamp(13px,1.35vw,18px);font-weight:550}
+.film,p,#trial,#status{color:#b3c7cb}.film{margin-bottom:3px}
+.stage{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(178px,1fr);gap:clamp(16px,2vw,28px)}
+.screen{background:#091419;border-radius:10px;overflow:hidden;align-self:center}
+video{display:block;width:100%;max-height:52vh;aspect-ratio:16/9}
+aside{display:flex;flex-direction:column;justify-content:space-around;border-left:1px solid #41565e;padding-left:clamp(12px,2vw,26px)}
+section{padding:6px 0}strong{font-size:clamp(23px,4.5vh,46px);font-variant-numeric:tabular-nums}small{color:#afc3c4;font-size:15px}
+p{font-size:13px}#cap.low{color:#ffb56f}#rate{color:#87e1d5}
+.timeline-heading{margin:17px 0 5px}#clock{font-variant-numeric:tabular-nums}
+canvas{width:100%;height:clamp(84px,15vh,155px);display:block}footer{min-height:34px;font-size:13px}
+@media(max-width:650px){.stage{grid-template-columns:1fr}aside{border:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}p{font-size:11px}}

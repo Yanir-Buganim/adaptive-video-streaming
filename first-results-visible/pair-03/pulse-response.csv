@@ -1,0 +1,7 @@
+rule,start_s,end_s,pre_drop_mbps,requests_during,lower_request_within_drop_s,lower_request_before_next_drop_s,observation
+ThroughputRule,20,28,3.0,1,,8.012,no lower request during pulse
+ThroughputRule,40,48,1.5,2,5.176,5.176,lower than pre-drop level
+ThroughputRule,60,68,1.5,3,5.42,5.42,lower than pre-drop level
+BolaRule,20,28,3.0,1,,,no lower request during pulse
+BolaRule,40,48,3.0,1,,,no lower request during pulse
+BolaRule,60,68,3.0,1,,8.53,no lower request during pulse
